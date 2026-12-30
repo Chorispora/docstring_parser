@@ -91,7 +91,7 @@ class AttributeDocstrings(ast.NodeVisitor):
             # Built-in classes and modules have no source.
             pass
         else:
-            if source.startswith((" ", "\t")):
+            if inspect.isclass(component) and source.startswith((" ", "\t")):
                 # A string line less indented than the class keeps dedent
                 # from removing the indent: read the class in a block.
                 block = ast.parse("if True:\n" + source).body[0]

@@ -16,6 +16,14 @@ class ModuleChild:
     """Description for ModuleChild.module_attr"""
 
 
+def test_module_with_an_indented_header_comment() -> None:
+    """An indented comment before module code does not start a suite."""
+    source = '    # Copyright\nvalue = 1\n"""The value."""\n'
+    with patch("inspect.getsource", return_value=source):
+        docstring = parse_from_object(sys.modules[__name__])
+    assert docstring.attrs_by_name["value"].description == "The value."
+
+
 def test_from_module_attribute_docstrings() -> None:
     """Test the parse of attribute docstrings from a module."""
     docstring = parse_from_object(sys.modules[__name__])
